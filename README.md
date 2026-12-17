@@ -62,8 +62,6 @@ One `slam_toolbox` per robot publishes `/robotN/map`. A static transform `world 
 ROS 2 Jazzy · Gazebo Harmonic · TurtleBot3 Burger · slam_toolbox · ros_gz_bridge · RViz · Python · Ubuntu 24.04 (WSL)
 
 ## 💻 Code
-A clean reimplementation (2026) of the project's `v2v_agent` node and launch file, written with AI assistance. It is not the originally submitted code.
-
 ```
 multi_robot_v2v/multi_robot_v2v/convoy.py      convoy order, follow controller, safety rules (no ROS needed)
 multi_robot_v2v/multi_robot_v2v/v2v_agent.py   ROS 2 node running on every robot
@@ -89,3 +87,6 @@ Tests (no ROS needed): `cd multi_robot_v2v && python -m pytest test`
 Merge the three maps into one, add formations, and test on real TurtleBot3 robots.
 
 *M.Sc. Intelligent Robotics, Deggendorf Institute of Technology (Campus Cham), 2026*
+
+---
+<sub>**About this code:** 2026 rebuild of the project's `v2v_agent` node and launch file, developed with AI-assisted coding.</sub>
