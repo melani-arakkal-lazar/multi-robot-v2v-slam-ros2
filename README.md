@@ -1,14 +1,14 @@
-# Multi-Robot Cooperation with SLAM and V2V Communication (ROS 2)
+<p align="center"><img src="assets/banner.svg" alt="Multi-robot convoy" width="100%"></p>
 
-Three TurtleBot3 robots in one Gazebo world that each build their own SLAM map, share their positions over ROS 2 topics (vehicle-to-vehicle communication) and drive as a leader-follower convoy with leader switching.
+> Three TurtleBot3 robots in one Gazebo world that each build their own SLAM map, share their positions over ROS 2 topics (vehicle-to-vehicle communication) and drive as a leader-follower convoy with leader switching.
 
-## Goal
+## 🚦 Mission
 - Launch 3 robots together in one Gazebo world (namespaces `robot1`, `robot2`, `robot3`)
 - Run SLAM on every robot so each one builds a map and knows its position
 - Share `/odom` and `/pose` (V2V) and subscribe to the other robots
 - Use the shared data for cooperation: follow, keep distance, avoid collisions, switch leader
 
-## System
+## 🛰️ System
 | Robot | Role | Start (x, y) |
 |---|---|---|
 | robot1 | Leader: drives by itself (wander) or by keyboard | (0.0, 0.55) |
@@ -16,6 +16,16 @@ Three TurtleBot3 robots in one Gazebo world that each build their own SLAM map, 
 | robot3 | Follows robot2, 0.6 m behind | (-1.4, 0.55) |
 
 ### V2V communication
+
+```mermaid
+flowchart LR
+    T([keyboard / wander]) -->|/leader/cmd_vel| R1((robot1<br/>LEADER))
+    R1 -->|/robot1/pose| R2((robot2))
+    R2 -->|/robot2/pose| R3((robot3))
+    R1 -.->|/robot1/pose| R3
+    V([/v2v/leader]) -.->|switch leader| R1 & R2 & R3
+```
+
 | Topic | Type | Content | Published by | Subscribed by |
 |---|---|---|---|---|
 | `/robotN/odom` | nav_msgs/Odometry | wheel odometry | Gazebo bridge | the other two robots |
@@ -34,7 +44,7 @@ One `slam_toolbox` per robot publishes `/robotN/map`. A static transform `world 
 - **Keep distance, avoid:** anything closer than 0.4 m in front means stop; if the laser sees a pillar, the robot turns to the free side and drives past.
 - **Switch leader:** one message on `/v2v/leader` names a new leader and the convoy reorders itself.
 
-## Results
+## ✅ Results
 | Requirement | How | Status |
 |---|---|---|
 | 2-3 robots in Gazebo | 3 TurtleBot3 Burgers in namespaces robot1-3 | Done |
@@ -44,14 +54,14 @@ One `slam_toolbox` per robot publishes `/robotN/map`. A static transform `world 
 | Cooperative behaviour | leader-follower convoy with safe distance | Done |
 | Leader switching | one command picks the new leader | Done |
 
-### Lessons learned
+### 💡 Lessons learned
 - **Namespaces matter:** every topic and TF frame needs a robot prefix. SLAM wrote all maps to one `/map` until it was remapped per robot.
 - **Odometry drifts:** on a slow laptop the wheels slipped and odometry drifted. Sharing the true position (like GPS) fixed the convoy.
 
-## Tools
+## 🧰 Stack
 ROS 2 Jazzy · Gazebo Harmonic · TurtleBot3 Burger · slam_toolbox · ros_gz_bridge · RViz · Python · Ubuntu 24.04 (WSL)
 
-## Code
+## 💻 Code
 A clean reimplementation (2026) of the project's `v2v_agent` node and launch file, written with AI assistance. It is not the originally submitted code.
 
 ```
