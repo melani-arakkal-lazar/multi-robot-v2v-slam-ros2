@@ -19,11 +19,9 @@
 
 ```mermaid
 flowchart LR
-    T([keyboard / wander]) -->|/leader/cmd_vel| R1((robot1<br/>LEADER))
-    R1 -->|/robot1/pose| R2((robot2))
-    R2 -->|/robot2/pose| R3((robot3))
-    R1 -.->|/robot1/pose| R3
-    V([/v2v/leader]) -.->|switch leader| R1 & R2 & R3
+    K([keyboard or wander]) --> R1((robot1<br/>leader))
+    R1 -- pose --> R2((robot2))
+    R2 -- pose --> R3((robot3))
 ```
 
 | Topic | Type | Content | Published by | Subscribed by |
